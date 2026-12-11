@@ -1,10 +1,12 @@
 
 import { motion } from 'framer-motion';
+import GlowOrb from './GlowOrb';
 
 const Skills = () => {
   const skillCategories = [
     {
       name: "Programming Languages",
+      color: "var(--portfolio-blue)",
       skills: [
         { name: "JavaScript (ES6+)", level: 90 },
         { name: "TypeScript", level: 85 },
@@ -16,6 +18,7 @@ const Skills = () => {
     },
     {
       name: "Frontend",
+      color: "var(--portfolio-purple)",
       skills: [
         { name: "React.js", level: 90 },
         { name: "Next.js", level: 85 },
@@ -27,6 +30,7 @@ const Skills = () => {
     },
     {
       name: "Backend",
+      color: "var(--portfolio-green)",
       skills: [
         { name: "Node.js", level: 85 },
         { name: "Express.js", level: 85 },
@@ -37,6 +41,7 @@ const Skills = () => {
     },
     {
       name: "Database & ORM",
+      color: "var(--portfolio-blue)",
       skills: [
         { name: "MongoDB", level: 85 },
         { name: "MySQL", level: 80 },
@@ -46,6 +51,7 @@ const Skills = () => {
     },
     {
       name: "Cloud & DevOps",
+      color: "var(--portfolio-purple)",
       skills: [
         { name: "AWS", level: 80 },
         { name: "GCP", level: 70 },
@@ -55,6 +61,7 @@ const Skills = () => {
     },
     {
       name: "Tools & Others",
+      color: "var(--portfolio-green)",
       skills: [
         { name: "Git/GitHub", level: 90 },
         { name: "Figma", level: 75 },
@@ -81,17 +88,26 @@ const Skills = () => {
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.name}
-              className="glass-card p-6 h-full"
+              className="glass-card p-6 h-full relative overflow-hidden"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
             >
-              <h3 className="text-xl font-semibold mb-6 text-center text-portfolio-blue">
+              {/* Per-card glow orb */}
+              <GlowOrb 
+                color={category.color} 
+                size="140px" 
+                className="-top-8 -right-8" 
+                duration={6 + categoryIndex} 
+                delay={categoryIndex * 0.5} 
+              />
+
+              <h3 className="text-xl font-semibold mb-6 text-center text-portfolio-blue relative z-10">
                 {category.name}
               </h3>
               
-              <div className="space-y-5">
+              <div className="space-y-5 relative z-10">
                 {category.skills.map((skill, skillIndex) => (
                   <motion.div
                     key={skill.name}
@@ -104,7 +120,7 @@ const Skills = () => {
                       <span className="text-portfolio-light/90">{skill.name}</span>
                       <span className="text-sm text-portfolio-light/60">{skill.level}%</span>
                     </div>
-                    <div className="h-2 bg-portfolio-light/10 rounded-full overflow-hidden">
+                    <div className="h-2 bg-white/5 rounded-full overflow-hidden" style={{ backdropFilter: 'blur(10px)' }}>
                       <motion.div 
                         className="h-full bg-gradient-to-r from-portfolio-blue to-portfolio-purple"
                         initial={{ width: "0%" }}

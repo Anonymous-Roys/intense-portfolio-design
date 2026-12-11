@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import GlowOrb from './GlowOrb';
 import {
   Form,
   FormControl,
@@ -21,6 +23,7 @@ import {
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email address.' }),
+  phone: z.string().optional(),
   subject: z.string().min(5, { message: 'Subject must be at least 5 characters.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
@@ -35,6 +38,7 @@ const Contact = () => {
     defaultValues: {
       name: '',
       email: '',
+      phone: '',
       subject: '',
       message: '',
     },
@@ -44,20 +48,28 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
+      const { error } = await supabase.from('contact_messages').insert({
+        name: data.name,
+        email: data.email,
+        phone: data.phone || null,
+        subject: data.subject,
+        message: data.message,
       });
       
-      if (response.ok) {
-        toast.success('Message sent successfully! I will get back to you soon.');
-        form.reset();
-      } else {
-        throw new Error('Failed to send message');
-      }
+      if (error) throw error;
+
+      // Send email notifications
+      supabase.functions.invoke('send-contact-email', {
+        body: {
+          name: data.name,
+          email: data.email,
+          subject: data.subject,
+          message: data.message,
+        },
+      }).catch((err) => console.error('Email sending failed:', err));
+      
+      toast.success('Message sent successfully! I will get back to you soon.');
+      form.reset();
     } catch (error) {
       toast.error('Failed to send message. Please email me directly at davidarhin2005@gmail.com');
       console.error('Form submission error:', error);
@@ -108,12 +120,15 @@ const Contact = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
           <motion.div 
-            className="space-y-6"
+            className="space-y-6 relative"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
+            {/* Glow orb behind contact info */}
+            <GlowOrb color="#4BDFFF" size="180px" className="top-20 -left-10" duration={8} delay={0.5} />
+
             <h3 className="text-2xl font-semibold mb-4">Get In Touch</h3>
             <p className="text-portfolio-light/70 mb-8">
               Feel free to reach out for collaborations, opportunities, or just a chat about technology. 
@@ -135,8 +150,8 @@ const Contact = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: 0.2 + (index * 0.1) }}
                   >
-                    <div className="p-3 rounded-full bg-gradient-to-br from-portfolio-blue to-portfolio-purple group-hover:from-portfolio-purple group-hover:to-portfolio-blue transition-all duration-300">
-                      <Icon className="text-white" size={20} />
+                    <div className="p-3 rounded-2xl glass-card group-hover:shadow-[0_0_20px_rgba(75,223,255,0.2)] transition-all duration-300">
+                      <Icon className="text-portfolio-blue" size={20} />
                     </div>
                     <div>
                       <h4 className="text-sm text-portfolio-light/60">{item.label}</h4>
@@ -149,16 +164,20 @@ const Contact = () => {
           </motion.div>
           
           <motion.div 
-            className="glass-card p-6"
+            className="glass-card-strong p-6 relative overflow-hidden"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-semibold mb-6">Send Me a Message</h3>
+            {/* Glow orbs behind form */}
+            <GlowOrb color="#9b87f5" size="200px" className="-top-14 -right-14" duration={9} delay={0} />
+            <GlowOrb color="#4BDFFF" size="150px" className="bottom-0 -left-10" duration={7} delay={2} />
+
+            <h3 className="text-2xl font-semibold mb-6 relative z-10">Send Me a Message</h3>
             
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -169,7 +188,7 @@ const Contact = () => {
                         <FormControl>
                           <Input 
                             placeholder="Your name" 
-                            className="bg-white/5 border-white/10 focus:border-portfolio-blue" 
+                            className="glass-input" 
                             {...field} 
                           />
                         </FormControl>
@@ -187,7 +206,7 @@ const Contact = () => {
                         <FormControl>
                           <Input 
                             placeholder="Your email" 
-                            className="bg-white/5 border-white/10 focus:border-portfolio-blue" 
+                            className="glass-input" 
                             {...field} 
                           />
                         </FormControl>
@@ -196,6 +215,24 @@ const Contact = () => {
                     )}
                   />
                 </div>
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone <span className="text-portfolio-light/40 text-xs">(optional)</span></FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Your phone number" 
+                          className="glass-input" 
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 
                 <FormField
                   control={form.control}
@@ -206,7 +243,7 @@ const Contact = () => {
                       <FormControl>
                         <Input 
                           placeholder="Message subject" 
-                          className="bg-white/5 border-white/10 focus:border-portfolio-blue" 
+                          className="glass-input" 
                           {...field} 
                         />
                       </FormControl>
@@ -224,7 +261,7 @@ const Contact = () => {
                       <FormControl>
                         <Textarea 
                           placeholder="Your message" 
-                          className="bg-white/5 border-white/10 focus:border-portfolio-blue min-h-[120px]" 
+                          className="glass-input min-h-[120px]" 
                           {...field} 
                         />
                       </FormControl>

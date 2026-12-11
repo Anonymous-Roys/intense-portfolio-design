@@ -1,124 +1,124 @@
-
 import { motion } from 'framer-motion';
-import { ArrowDownCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Terminal, ShieldCheck, Cpu, ArrowRight, FileText, Calendar } from 'lucide-react';
+import { useState } from 'react';
+import AdvisoryModal from './AdvisoryModal';
 
 const Hero = () => {
+  const [advisoryOpen, setAdvisoryOpen] = useState(false);
+
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center relative pt-20" itemScope itemType="https://schema.org/Person">
-      <div className="container mx-auto px-4 py-10 md:py-20 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row items-center gap-10"
-        >
-          <div className="flex-1 text-center md:text-left">
-            <motion.p 
-              className="text-portfolio-blue mb-4 font-mono"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Hello, my name is
-            </motion.p>
-            
-            <motion.h1 
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-2 highlight-text"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <span itemProp="name">Arhin David Kwabena</span>
-            </motion.h1>
-            
-            <motion.h2 
-              className="text-2xl md:text-3xl text-portfolio-light/80 font-medium mb-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              <span itemProp="jobTitle">Fullstack Developer | Cloud Practitioner | Tech Mentor</span>
-            </motion.h2>
-            
-            <motion.p 
-              className="text-lg text-portfolio-light/70 mb-8 max-w-xl"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-            >
-              I create scalable web applications with modern technologies, 
-              optimize cloud infrastructure, and help others grow in tech.
-            </motion.p>
-            
-            <motion.div 
-              className="flex flex-wrap gap-4 justify-center md:justify-start"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1 }}
-            >
-              <Button 
-                className="btn-gradient"
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                View My Work
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                className="bg-transparent border border-portfolio-blue text-portfolio-blue hover:bg-portfolio-blue/10 transition-colors"
-                onClick={() => {
-                  const link = document.createElement('a');
-                  link.href = '/Software_engineer.pdf';
-                  link.download = 'Arhin_David_Kwabena_CV.pdf';
-                  link.click();
-                }}
-              >
-                Download My CV
-              </Button>
-              
-              <Button 
-                className="bg-transparent border border-portfolio-purple text-portfolio-purple hover:bg-portfolio-purple/10 transition-colors"
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Contact Me
-              </Button>
-            </motion.div>
-          </div>
-          
-          <motion.div 
-            className="relative w-64 h-64 md:w-80 md:h-80"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-              <div className="w-full h-full rounded-full overflow-hidden border-4 border-portfolio-blue relative z-10">
-              <img 
-                src="/profile.jpeg" 
-                alt="Arhin David Kwabena - Fullstack Developer" 
-                className="w-full h-full object-cover" 
-                loading="eager"
-              />
-            </div>
-            <div className="absolute top-0 left-0 w-full h-full rounded-full bg-portfolio-purple opacity-20 blur-xl -z-10"></div>
-          </motion.div>
-        </motion.div>
-      </div>
-      
-      <motion.a 
-        href="#about"
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-portfolio-light/70 hover:text-portfolio-blue transition-colors"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1.2, repeat: Infinity, repeatType: "reverse", repeatDelay: 0.5 }}
+    <>
+      <section 
+        id="home" 
+        className="relative min-h-[75vh] flex flex-col justify-center pt-24 pb-12 overflow-hidden border-b border-border/40"
+        itemScope 
+        itemType="https://schema.org/Person"
       >
-        <ArrowDownCircle size={32} />
-      </motion.a>
-      
-      {/* Background elements */}
-      <div className="absolute top-1/4 left-10 w-64 h-64 bg-portfolio-blue opacity-5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-portfolio-purple opacity-5 rounded-full blur-3xl"></div>
-    </section>
+        <div className="max-w-3xl z-10 space-y-5">
+          {/* Status Badge */}
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono glass-tag text-portfolio-blue border-portfolio-blue/30"
+          >
+            <span className="w-2 h-2 rounded-full bg-portfolio-blue animate-pulse" />
+            CLOUD ARCHITECT // SYSTEMS ENGINEER
+          </motion.div>
+
+          {/* Name & Headline */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-2"
+          >
+            <p className="text-xs font-mono text-portfolio-blue tracking-widest uppercase">
+              <span itemProp="name">Arhin David Kwabena</span>
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+              Building Scalable Cloud Systems <br className="hidden sm:inline" />
+              <span className="highlight-text bg-clip-text">
+                & AI Infrastructure.
+              </span>
+            </h1>
+          </motion.div>
+
+          {/* Elevator Subheading */}
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed"
+            itemProp="description"
+          >
+            Systems engineer designing multi-tenant cloud architectures (AWS/GCP), autonomous AI workflows, and resilient offline-first platforms.
+          </motion.p>
+
+          {/* Key Architectural Highlights */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-border/40 font-mono text-xs text-[var(--text-secondary)]"
+          >
+            <div className="flex items-center gap-2 p-2 rounded-xl glass-card">
+              <Cpu className="w-4 h-4 text-portfolio-blue shrink-0" />
+              <span>Multi-Tenant & RLS</span>
+            </div>
+            <div className="flex items-center gap-2 p-2 rounded-xl glass-card">
+              <Terminal className="w-4 h-4 text-portfolio-purple shrink-0" />
+              <span>Autonomous AI Agents</span>
+            </div>
+            <div className="flex items-center gap-2 p-2 rounded-xl glass-card">
+              <ShieldCheck className="w-4 h-4 text-portfolio-blue shrink-0" />
+              <span>AWS Cloud Track</span>
+            </div>
+          </motion.div>
+
+          {/* Action CTAs */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="flex flex-wrap items-center gap-3 pt-2"
+          >
+            <a href="#projects">
+              <Button className="btn-gradient flex items-center gap-2 text-xs py-2 px-5">
+                Explore Blueprints
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
+            </a>
+
+            <Button
+              variant="outline"
+              onClick={() => setAdvisoryOpen(true)}
+              className="glass-card hover:bg-portfolio-blue/10 text-[var(--text-primary)] text-xs border-border/80 px-5 py-2 rounded-xl transition-all flex items-center gap-2"
+            >
+              <Calendar className="w-3.5 h-3.5 text-portfolio-blue" />
+              Book Advisory
+            </Button>
+
+            <Button 
+              variant="ghost" 
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-mono flex items-center gap-1.5 px-3"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/Software_engineer.pdf';
+                link.download = 'Arhin_David_Kwabena_CV.pdf';
+                link.click();
+              }}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              CV
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      <AdvisoryModal open={advisoryOpen} onClose={() => setAdvisoryOpen(false)} />
+    </>
   );
 };
 
