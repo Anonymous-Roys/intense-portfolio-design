@@ -1,11 +1,28 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Eye } from 'lucide-react';
+import { Github, Eye } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
-const projectsData = [
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  liveLink: string;
+  githubRepo: string;
+  isFeatured: boolean;
+  brand?: {
+    bg: string;
+    gradient: string;
+    logo: string;
+    accent: string;
+  };
+}
+
+const projectsData: Project[] = [
   {
     id: 1,
     title: "Ideation Axis WebApp",
@@ -35,6 +52,22 @@ const projectsData = [
     liveLink: "https://ecommercex-rho.vercel.app/",
     githubRepo: "https://github.com/Anonymous-Roys/ECommerceX",
     isFeatured: true
+  },
+  {
+    id: 3.5,
+    title: "MPTI Chatbase",
+    description: "AI-powered WordPress chat plugin for MPTI with knowledge base, sentiment analysis, and smart response system.",
+    image: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a",
+    tags: ["WordPress", "PHP", "AI", "Featured"],
+    liveLink: "",
+    githubRepo: "https://github.com/Anonymous-Roys/mpti-chatbase",
+    isFeatured: true,
+    brand: {
+      bg: "#2d5016",
+      gradient: "linear-gradient(135deg, #2d5016 0%, #4a7c59 100%)",
+      logo: "/mpti-logo.png",
+      accent: "#4a7c59",
+    }
   },
   {
     id: 4,
@@ -105,6 +138,16 @@ const projectsData = [
     liveLink: "",
     githubRepo: "https://github.com/Anonymous-Roys/CropCircle-Open-Source-Project",
     isFeatured: false
+  },
+  {
+    id: 11,
+    title: "Secret Santa Shuffle",
+    description: "Fun Secret Santa organizer app — add participants, shuffle assignments, and reveal matches with a festive experience.",
+    image: "https://images.unsplash.com/photo-1512909006721-3d6018887383",
+    tags: ["React", "Tailwind CSS", "Featured"],
+    liveLink: "https://secret-santa-shuffle-ruddy.vercel.app/",
+    githubRepo: "https://github.com/Anonymous-Roys/secret-santa-shuffle",
+    isFeatured: true
   }
 ];
 
@@ -179,26 +222,43 @@ const Projects = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div className="relative h-52 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-portfolio-dark to-transparent opacity-80"></div>
+                  {project.brand ? (
+                    <div
+                      className="w-full h-full flex flex-col items-center justify-center gap-4"
+                      style={{ background: project.brand.gradient }}
+                    >
+                      <img
+                        src={project.brand.logo}
+                        alt={project.title}
+                        className="w-24 h-24 object-contain drop-shadow-lg"
+                      />
+                      <span className="text-white/80 text-xs font-mono tracking-widest uppercase">WordPress Plugin</span>
+                    </div>
+                  ) : (
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                      loading="lazy"
+                    />
+                  )}
+                  {!project.brand && (
+                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-portfolio-dark to-transparent opacity-80"></div>
+                  )}
                   
                   <div className="absolute bottom-0 left-0 w-full p-4">
                     <div className="flex flex-wrap gap-2">
                       {project.tags.slice(0, 3).map((tag) => (
                         <span 
                           key={tag} 
-                          className="text-xs bg-white/10 backdrop-blur-sm px-2 py-1 rounded-full"
+                          className="text-xs backdrop-blur-sm px-2 py-1 rounded-full"
+                          style={project.brand ? { background: 'rgba(255,255,255,0.2)', color: 'white' } : { background: 'rgba(255,255,255,0.1)', color: 'white' }}
                         >
                           {tag}
                         </span>
                       ))}
                       {project.tags.length > 3 && (
-                        <span className="text-xs bg-white/10 backdrop-blur-sm px-2 py-1 rounded-full">
+                        <span className="text-xs bg-white/10 backdrop-blur-sm px-2 py-1 rounded-full text-white">
                           +{project.tags.length - 3}
                         </span>
                       )}
