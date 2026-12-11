@@ -313,5 +313,17 @@ export const projectsData: Project[] = [
     isFeatured: false,
     faviconDomain: "girl-genius-foundation.vercel.app",
     isWebApp: true
+  },
+  {
+    id: 10,
+    title: "Secret Santa Shuffle",
+    description: "Fun Secret Santa organizer app — add participants, shuffle assignments, and reveal matches with a festive experience.",
+    image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=80",
+    tags: ["React", "Tailwind CSS", "Frontend", "Featured"],
+    liveLink: "https://secret-santa-shuffle-ruddy.vercel.app/",
+    githubRepo: "https://github.com/Anonymous-Roys/secret-santa-shuffle",
+    isFeatured: true,
+    faviconDomain: "secret-santa-shuffle-ruddy.vercel.app",
+    isWebApp: true
   }
 ];
